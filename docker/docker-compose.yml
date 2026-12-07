@@ -1,0 +1,27 @@
+name: lab5
+services:
+  db:
+    image: postgres:16-alpine
+    env_file: .env
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks: [labnet]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U labuser -d labdb"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  web:
+    build: ./web
+    ports:
+      - "8082:80"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [labnet]
+    restart: unless-stopped
+volumes:
+  db_data:
+networks:
+  labnet:
