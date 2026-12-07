@@ -11,3 +11,6 @@ Secrets are never committed. Terraform state files are excluded by .gitignore.
 
 ## Change log
 - Added pipeline notes through a feature branch and pull request.
+
+## Change log
+- Added pipeline notes through a feature branch and pull request.
